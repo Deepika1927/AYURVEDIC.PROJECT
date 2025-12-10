@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayurvedic Wellness Sanctuary</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f9f7d9, #ffdde1, #d4fc79, #96e6a1, #a0c4ff, #ffc6ff);
+      background-size: 500% 500%;
+      animation: gradientBG 15s ease infinite;
+      color: #1b4332;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Floating leaves */
+    .leaf {
+      position: fixed;
+      width: 50px;
+      height: 50px;
+      background-image: url('https://cdn-icons-png.flaticon.com/512/765/765547.png');
+      background-size: cover;
+      animation: float 20s linear infinite;
+      opacity: 0.6;
+      z-index: 0;
+    }
+
+    .leaf:nth-child(1) { top: -10%; left: 5%; animation-duration: 18s; }
+    .leaf:nth-child(2) { top: -15%; left: 25%; animation-duration: 25s; }
+    .leaf:nth-child(3) { top: -20%; left: 70%; animation-duration: 22s; }
+    .leaf:nth-child(4) { top: -25%; left: 85%; animation-duration: 28s; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    header {
+      padding: 50px 20px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid #2d6a4f;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 44px;
+      color: #2d6a4f;
+      margin: 0;
+      animation: fadeInDown 1.5s;
+      text-shadow: 2px 2px #ffffff;
+    }
+
+    header p {
+      font-size: 20px;
+      color: #40916c;
+      margin-top: 15px;
+      font-style: italic;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 20px;
+      padding: 40px 30px;
+      margin: 30px 0;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      border: 2px solid #fff;
+      animation: fadeInUp 1.5s;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label {
+      display: block;
+      font-size: 18px;
+      margin: 15px 0 5px;
+      color: #2d6a4f;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 14px;
+      border: 2px solid #95d5b2;
+      border-radius: 12px;
+      font-size: 16px;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #ff85a1;
+      outline: none;
+      box-shadow: 0 0 15px #ffafcc;
+    }
+
+    button {
+      background: linear-gradient(135deg, #95d5b2, #ff85a1, #ffd166);
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 12px;
+      color: #1b4332;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #2d6a4f;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      font-size: 18px;
+      padding: 12px;
+      margin: 8px auto;
+      border-radius: 12px;
+      width: 80%;
+      background: linear-gradient(135deg, #d8f3dc, #f9f7d9);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    ul li:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #f1faee, #caffbf);
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      margin-top: 50px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.6);
+      color: #2d6a4f;
+      font-weight: bold;
+      border-top: 3px solid #2d6a4f;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Leaves -->
+<div class="leaf"></div>
+<div class="leaf"></div>
+<div class="leaf"></div>
+<div class="leaf"></div>
+
+<header>
+  <h1>🌿 Ayurvedic Wellness Sanctuary 🌿</h1>
+  <p>Awaken your senses. Restore your balance. Begin your healing journey.</p>
+</header>
+
+<div class="container">
+
+  <!-- Form -->
+  <div id="formSection" class="card">
+    <h2>✨ Let’s Personalize Your Healing Path ✨</h2>
+    <label>Name:</label>
+    <input type="text" id="name">
+    <label>Age:</label>
+    <input type="number" id="age">
+    <label>Gender:</label>
+    <select id="gender">
+      <option value="">-- Select --</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+    <label>Health Concern:</label>
+    <select id="issue">
+      <option value="">-- Select --</option>
+      <option value="stress">Stress</option>
+      <option value="indigestion">Indigestion</option>
+      <option value="cold">Cold</option>
+      <option value="fatigue">Fatigue</option>
+      <option value="sleep issues">Sleep Issues</option>
+    </select>
+    <br>
+    <button onclick="generateRemedy()">🌸 Show Remedies 🌸</button>
+  </div>
+
+  <!-- Remedy -->
+  <div id="remedySection" class="card hidden">
+    <h2 id="remedyTitle"></h2>
+    <ul id="remedyList"></ul>
+    <button onclick="showIngredients()">🌿 View Ingredients 🌿</button>
+    <button onclick="showThankYou()">🙏 Finish</button>
+  </div>
+
+  <!-- Ingredients -->
+  <div id="ingredientSection" class="card hidden">
+    <h2>🌱 Medicine Ingredients</h2>
+    <div id="ingredients"></div>
+    <button onclick="showThankYou()">🙏 Finish</button>
+  </div>
+
+  <!-- Thank You -->
+  <div id="thankyouSection" class="card hidden">
+    <h2>🙏 Thank You for Visiting</h2>
+    <p>🌺 May serenity and strength blossom within you 🌺</p>
+  </div>
+
+</div>
+
+<footer>
+  Ayurvedic Wellness © 2025 ✨ Designed with love 🌸
+</footer>
+
+<script>
+  const remedyTexts = {
+    "stress": [
+      "💊 Ashwagandha Capsules — adaptogen for balance",
+      "🧘 Yoga: Balasana (Child’s Pose)",
+      "🧘 Meditation: Nadi Shodhana (Alternate Nostril Breathing)"
+    ],
+    "indigestion": [
+      "💊 Triphala Churna — digestive regulator",
+      "🧘 Yoga: Pawanmuktasana (Wind-Relieving Pose)",
+      "🧘 Meditation: Deep belly breathing"
+    ],
+    "cold": [
+      "💊 Sitopaladi Churna — clears congestion",
+      "🧘 Yoga: Bhujangasana (Cobra Pose)",
+      "🧘 Steam inhalation with tulsi"
+    ],
+    "fatigue": [
+      "💊 Chyawanprash — boosts stamina",
+      "🧘 Yoga: Viparita Karani (Legs-Up-the-Wall)",
+      "🧘 Meditation: Body scan relaxation"
+    ],
+    "sleep issues": [
+      "💊 Tagara Churna — promotes restful sleep",
+      "🧘 Yoga: Supta Baddha Konasana",
+      "🧘 Meditation: Guided sleep visualization"
+    ]
+  };
+
+  const ingredientsData = {
+    "Ashwagandha": "Ashwagandha root, milk, ghee",
+    "Triphala": "Haritaki, Bibhitaki, Amalaki",
+    "Sitopaladi": "Cardamom, Cinnamon, Bamboo manna",
+    "Tagara": "Tagara root, Brahmi, Jatamansi"
+  };
+
+  function generateRemedy() {
+    const name = document.getElementById("name").value.trim();
+    const issue = document.getElementById("issue").value;
+
+    if (!name || !issue) {
+      alert("Please fill in all details.");
+      return;
+    }
+
+    document.getElementById("formSection").classList.add("hidden");
+    document.getElementById("remedySection").classList.remove("hidden");
+
+    document.getElementById("remedyTitle").innerText = Dear ${name}, here are your recommendations:;
+
+    const remedyList = document.getElementById("remedyList");
+    remedyList.innerHTML = "";
+    (remedyTexts[issue] || ["💊 Herbal tea", "🧘 Gentle yoga", "🧘 Mindful breathing"])
+      .forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        remedyList.appendChild(li);
+      });
+  }
+
+  function showIngredients() {
+    document.getElementById("remedySection").classList.add("hidden");
+    document.getElementById("ingredientSection").classList.remove("hidden");
+
+    const ingDiv = document.getElementById("ingredients");
+    ingDiv.innerHTML = "";
+    for (let [name, desc] of Object.entries(ingredientsData)) {
+      const block = document.createElement("div");
+      block.innerHTML = <h3>💊 ${name}</h3><p>Ingredients: ${desc}</p>;
+      ingDiv.appendChild(block);
+    }
+  }
+
+  function showThankYou() {
+    document.getElementById("remedySection").classList.add("hidden");
+    document.getElementById("ingredientSection").classList.add("hidden");
+    document.getElementById("thankyouSection").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
